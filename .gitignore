@@ -1,0 +1,42 @@
+# ==== Python ====
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+*.log
+*.sqlite3
+
+# ==== Virtual environment ====
+venv/
+env/
+.venv/
+
+# ==== Colab / Jupyter ====
+.ipynb_checkpoints/
+*.ipynb
+
+# ==== Data / Dataset / Model ====
+VSL_Data/Hao_zone2/Data/
+VSL_Data/Change/
+Vietnamese-Sign-Language-Recognition-master/
+*.h5
+*.keras
+*.ckpt
+*.npz
+*.npy
+
+# ==== OS / IDE ====
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ==== Logs / Temp ====
+*.tmp
+*.cache
+*.swp

@@ -1,0 +1,93 @@
+================================================================================
+                    BÁO CÁO TIẾN ĐỘ DỰ ÁN
+         NHẬN DIỆN NGÔN NGỮ KÝ HIỆU BẰNG KEYPOINT SEQUENCE
+================================================================================
+
+NGÀY 1/12/2024
+--------------------------------------------------------------------------------
+
+1. Giai đoạn Training ban đầu
+
+   - Số lớp: 10 lớp
+   - Dữ liệu mỗi lớp: Khoảng 1000 keypoint sequence
+   - Phương pháp tăng cường dữ liệu: Data augmentation
+   - Kết quả training: Accuracy đạt khoảng 99%
+
+2. Kiểm thử với Camera Realtime
+
+   Kết quả test:
+   
+   ✓ Ký hiệu ít di chuyển tay:
+     - Mô hình nhận diện rất chuẩn
+     - Độ chính xác cao và ổn định
+   
+   ✗ Ký hiệu tay di chuyển nhiều:
+     - Mô hình bắt đầu không ổn định
+     - Có lúc đúng, lúc sai
+     - Độ tin cậy thấp hơn so với ký hiệu ít di chuyển
+
+3. Phân tích nguyên nhân
+
+   Lý do chính: Dữ liệu chuyển động chưa đủ nhiều để mô hình học hết các 
+   biến thể của các ký hiệu có chuyển động phức tạp.
+   
+   → Cần mở rộng dataset, đặc biệt tập trung vào các ký hiệu có chuyển động 
+     nhiều để tăng tính đa dạng của dữ liệu training.
+
+
+NGÀY 3/12/2024
+--------------------------------------------------------------------------------
+
+1. Mở rộng Dataset
+
+   - Mục tiêu: Tăng số lượng keypoint sequence lên khoảng 2000 keypoint/class
+   - Phương pháp: 
+     * Sử dụng thêm các kỹ thuật trích xuất keypoint
+     * Áp dụng data augmentation nâng cao
+     * Tăng cường thu thập dữ liệu cho các ký hiệu có chuyển động nhiều
+   
+   - Mở rộng số lớp: Tăng từ 10 lớp → 20 lớp
+
+2. Thống kê Dataset sau khi mở rộng
+
+   Tổng số file .npz:        80,040
+   
+   Phân chia dữ liệu:
+   - Training set:            64,032 file (80%)
+   - Validation set:           8,004 file (10%)
+   - Test set:                 8,004 file (10%)
+
+3. Thông số Training
+
+   - Batch size:               32
+   - Steps per epoch:          2,001
+   - Validation steps:           250
+   - Số lớp:                    20 lớp
+   - Trung bình mỗi lớp:      ~2,002 sequence
+
+4. Trạng thái hiện tại
+
+   Đang trong quá trình training...
+   (Cập nhật lúc 11h30 tối ngày 3/12/2024)
+
+
+================================================================================
+                              TỔNG KẾT
+================================================================================
+
+Tiến độ:
+- ✓ Hoàn thành training mô hình 10 lớp với accuracy ~99%
+- ✓ Phát hiện và phân tích vấn đề với ký hiệu có chuyển động nhiều
+- ✓ Mở rộng dataset lên 20 lớp với ~2000 sequence/class
+- ⏳ Đang training mô hình mới với dataset mở rộng
+
+Hướng phát triển tiếp theo:
+1. Hoàn thành training mô hình 20 lớp
+2. Đánh giá kết quả trên test set
+3. Test lại với camera realtime để so sánh với mô hình trước
+4. Nếu cần, tiếp tục mở rộng dataset cho các ký hiệu còn yếu
+5. Tối ưu hóa mô hình và hyperparameters
+
+================================================================================
+Ngày cập nhật cuối: 3/12/2024 - 23:30
+================================================================================
